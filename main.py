@@ -3,14 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.templating import Jinja2Templates
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-
+from dotenv import load_dotenv
+import os
 from google import genai   # pip install google-genai
 
 # ----------------------------------------------------
 # 1. CONFIGURE GEMINI API KEY
 # ----------------------------------------------------
-API_KEY = "AIzaSyA8HxOLxG6xJzMBzzRAFS2IfM7pVGVuulQ"     # Replace with your key
-client = genai.Client(api_key=API_KEY)
+# Load .env file
+load_dotenv()
+
+# Get API key safely from environment
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+
+# Create client
+client = genai.Client(api_key=GOOGLE_API_KEY)
 
 # ----------------------------------------------------
 # 2. FASTAPI APP + CORS
